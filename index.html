@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Luvin - Tranh Lego Quà Tặng Cá Nhân Hóa Cho Mọi Dịp</title>
+    
+    <!-- === FAVICON (BIỂU TƯỢNG TAB) - Giữ nguyên logofavicon.png === -->
+    <link rel="icon" href="Images/logotheluvin2.png" type="image/png">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://theluvin.com/">
+    <meta property="og:title" content="The Luvin - Tranh Lego Quà Tặng Cá Nhân Hóa Cho Mọi Dịp">
+    <meta property="og:description" content="Món quà ý nghĩa cho Anniversary, Tốt nghiệp, Sinh nhật... thể hiện cá tính riêng của bạn!">
+    <meta property="og:image" content="https://lh7-rt.googleusercontent.com/sheetsz/AHOq17FocT0TmB8C0fL2fxQwS9DmmLRqmQwST8BVD6KKOi98I7EbZkUL4EXftBejoOvL5JKR8EwMqOHxg6R1IOuICiPHbVcr30t4Vtck-LJqjs9dIRYxuv7xRrdLK3n4AOsGbc2Rh5RPWg?key=jFadiPCg65rD47U_s1R6ZA">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Luvin - Tranh Lego Quà Tặng Cá Nhân Hóa Cho Mọi Dịp">
+    <meta name="twitter:description" content="Món quà ý nghĩa cho Anniversary, Tốt nghiệp, Sinh nhật... thể hiện cá tính riêng của bạn!">
+    <meta name="twitter:image" content="https://lh7-rt.googleusercontent.com/sheetsz/AHOq17FocT0TmB8C0fL2fxQwS9DmmLRqmQwST8BVD6KKOi98I7EbZkUL4EXftBejoOvL5JKR8EwMqOHxg6R1IOuICiPHbVcr30t4Vtck-LJqjs9dIRYxuv7xRrdLK3n4AOsGbc2Rh5RPWg?key=jFadiPCg65rD47U_s1R6ZA">
+    
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- === FONT THAY ĐỔI === -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="toast-notification" id="toast-notification"></div>
+    
+    <div class="modal" id="image-modal">
+        <span class="close-modal" role="button" aria-label="Đóng ảnh xem trước">&times;</span>
+        <img class="modal-content" id="zoomed-image" loading="lazy" decoding="async">
+    </div>
+    
+    <div class="popup-overlay" id="popup-overlay"></div>
+    
+    <div class="confirmation-popup" id="confirmation-popup">
+        <div class="confirmation-content">
+            <i class="fas fa-check-circle confirmation-icon"></i>
+            <div class="confirmation-title" id="final-popup-title">Đặt hàng thành công!</div>
+            <div class="confirmation-subtitle" id="final-popup-subtitle">Cảm ơn bạn đã chọn The Luvin!</div>
+            
+            <div class="customer-info" id="final-customer-info">
+                <!-- Content injected by JS -->
+            </div>
+            
+            <p>Vui lòng liên hệ với shop để xác nhận đơn hàng.</p>
+            
+            <div class="contact-info">
+                <p>Liên hệ với shop qua:</p>
+                <p><strong>Zalo:</strong> 0964.393.115</p>
+                <p><strong>Facebook:</strong> theluvingifts</p>
+                <p><strong>Instagram:</strong> the_luvin</p>
+            </div>
+            
+            <div class="confirmation-buttons">
+                <button class="confirmation-button zalo" id="popup-zalo">
+                    <i class="fas fa-comment"></i> Chat Zalo
+                </button>
+                <button class="confirmation-button facebook" id="popup-facebook">
+                    <i class="fab fa-facebook"></i> Facebook
+                </button>
+                <button class="confirmation-button instagram" id="popup-instagram">
+                    <i class="fab fa-instagram"></i> Instagram
+                </button>
+                <button class="confirmation-button primary popup-close">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-popup" id="cart-popup">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Giỏ Hàng Của Bạn</h3>
+                <span class="cart-close-btn" id="cart-close-btn" role="button" aria-label="Đóng giỏ hàng">&times;</span>
+            </div>
+            <div class="cart-items-container" id="cart-items-container">
+                <div class="cart-empty-msg">Giỏ hàng của bạn đang trống.</div>
+            </div>
+            <div class="cart-footer" id="cart-footer">
+                <div class="cart-total-summary">
+                    <span>Tổng cộng:</span>
+                    <span id="cart-grand-total">0₫</span>
+                </div>
+                <button type="button" class="cta-button" id="place-all-orders-btn">
+                    <i class="fas fa-check-circle"></i> Đặt Tất Cả Đơn
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="address-modal" id="address-modal" style="display: none;">
+        <div class="address-modal-content">
+            <h3 class="form-title" id="address-modal-title">Thêm địa chỉ mới</h3>
+            <form id="address-form" onsubmit="return false;">
+                <input type="hidden" id="address-edit-id">
+                <div class="form-group">
+                    <label for="address-modal-name">Họ và tên <span class="required-star">*</span></label>
+                    <input type="text" id="address-modal-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="address-modal-phone">Số điện thoại <span class="required-star">*</span></label>
+                    <input type="tel" id="address-modal-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address-modal-address">Địa chỉ nhận hàng <span class="required-star">*</span></label>
+                    <input type="text" id="address-modal-address" required>
+                </div>
+                <div class="address-modal-actions">
+                    <button type="button" class="cta-button modal-btn secondary" id="cancel-address-modal-btn">Huỷ</button>
+                    <button type="submit" class="cta-button modal-btn" id="save-address-modal-btn">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="floating-cart-btn" id="floating-cart-btn" role="button" aria-label="Mở giỏ hàng">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="floating-cart-count" id="floating-cart-count">0</span>
+    </div>
+    
+    <header class="header">
+        <div class="navbar">
+            <div class="brand-container">
+                <!-- === SỬA LẠI LOGO HEADER VỀ BAN ĐẦU (logotheluvin.png) === -->
+                <img src="Images/logotheluvin.png" alt="The Luvin Logo" class="header-logo">
+                <div class="tagline">Unique for every moment — Depuis 2025</div>
+            </div>
+        </div>
+        
+        <div class="hero">
+            <h1 class="hero-title">Tranh Lego - Quà Tặng Cá Nhân Hóa Cho Mọi Dịp</h1>
+            <p class="sub-tagline">Món quà ý nghĩa cho Anniversary, Tốt nghiệp, Sinh nhật... thể hiện cá tính riêng của bạn!</p>
+            
+            <div class="benefits-container">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="benefit-text">Thiết kế background theo yêu cầu</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="benefit-text">Xử lý đơn nhanh</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="benefit-text">Bảo hành 1 đổi 1</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="steps-container">
+        <div class="step active" data-step="1" role="button" tabindex="0">
+            <div class="step-icon"><i class="fas fa-box-open"></i></div>
+            <div class="step-title">Chọn Khung & Version</div>
+        </div>
+        <div class="step" data-step="2" role="button" tabindex="0">
+            <div class="step-icon"><i class="fas fa-image"></i></div>
+            <div class="step-title">Chọn Background</div>
+        </div>
+        <div class="step" data-step="3" role="button" tabindex="0">
+            <div class="step-icon"><i class="fas fa-user"></i></div>
+            <div class="step-title">Nhân vật</div>
+        </div>
+        <div class="step" data-step="4" role="button" tabindex="0">
+            <div class="step-icon"><i class="fas fa-paw"></i></div>
+            <div class="step-title">Phụ kiện & Thú cưng</div>
+        </div>
+        <div class="step" data-step="5" role="button" tabindex="0">
+            <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+            <div class="step-title">Thông tin đặt hàng</div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Tạo Tranh Lego Theo Ý Bạn</h2>
+            
+            <!-- THÊM NÚT CTA MẪU CÓ SẴN -->
+            <div class="cta-center">
+              <a href="sold.html" class="cta-button secondary">
+                <i class="fas fa-images"></i> Xem các mẫu feedback
+              </a>
+            </div>
+            <!-- KẾT THÚC NÚT CTA -->
+            
+            <div class="step-content">
+                <!-- === STEP 1 === -->
+                <div class="step-pane active" id="step-1">
+                    <div class="version-selector">
+                        
+                        <label for="frame-size-select" class="version-dropdown-label">1. Chọn Kích Thước Khung</label>
+                        <div class="version-dropdown">
+                            <select id="frame-size-select">
+                                <option value="23x23">Khung 23x23cm</option>
+                                <option value="14.8x21">Khung 14.8x21cm (A5)</option>
+                                <option value="15x15">Khung 15x15cm</option>
+                            </select>
+                        </div>
+                        
+                        <label for="version-select" class="version-dropdown-label">2. Chọn Số Lượng Lego (Nhân vật)</label>
+                        <div class="version-dropdown">
+                            <select id="version-select">
+                                <option value="1">Version 1 - 1 Lego (Nhân vật)</option>
+                                <option value="2">Version 2 - 2 Lego (Nhân vật)</option>
+                                <option value="3">Version 3 - 3 Lego (Nhân vật)</option>
+                                <option value="4">Version 4 - 4 Lego (Nhân vật)</option>
+                                <option value="5">Version 5 - 5 Lego (Nhân vật)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="version-details" id="version-description">
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button class="step-btn prev-btn" disabled aria-label="Quay lại bước trước">Quay lại</button>
+                        <button class="step-btn next-btn" aria-label="Chuyển đến bước tiếp theo">Tiếp theo</button>
+                    </div>
+                </div>
+                
+                <!-- === STEP 2 === -->
+                <div class="step-pane" id="step-2">
+                    <div class="background-customization">
+                        <div class="preview-container aspect-square" id="preview-container">
+                            <img src="Images/logo.png" 
+                                 alt="Preview sản phẩm" 
+                                 class="main-image" 
+                                 id="main-default" 
+                                 loading="lazy"
+                                 decoding="async">
+                        </div>
+                        
+                        <div class="background-options">
+                            <h3 class="options-title"><i class="fas fa-image"></i> Nền (Thiết Kế Theo Yêu Cầu)</h3>
+                            <div class="options-grid" id="background-grid">
+                                <div class="option-item-skeleton">
+                                    <div class="skeleton-thumbnail"></div>
+                                    <div class="skeleton-line"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="background-note">
+                        <label for="background-note">Ghi chú cho background <span class="required-star">*</span></label>
+                        <textarea id="background-note" placeholder="Vui lòng mô tả chi tiết yêu cầu thiết kế background..."></textarea>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button class="step-btn prev-btn" aria-label="Quay lại bước trước">Quay lại</button>
+                        <button class="step-btn next-btn" aria-label="Chuyển đến bước tiếp theo">Tiếp theo</button>
+                    </div>
+                </div>
+                
+                <!-- === STEP 3 === -->
+                <div class="step-pane" id="step-3">
+                    <div class="options-container">
+                        <div class="options-section" id="clothing-section">
+                            <h3 class="options-title"><i class="fas fa-tshirt"></i> Áo & Quần (Miễn Phí)</h3>
+                            <p><i class="fas fa-gift"></i> Miễn phí lựa chọn cơ bản. Mỗi nhân vật phải chọn đủ 1 áo và 1 quần.</p>
+                            
+                            <div class="character-options" id="character-container">
+                            </div>
+                        </div>
+                        
+                        <div class="options-section">
+                            <h3 class="options-title"><i class="fas fa-smile"></i> Khuôn Mặt</h3>
+                            <p><i class="fas fa-gift"></i> Miễn phí lựa chọn</p>
+                            <div class="options-grid" id="face-grid">
+                                <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                            </div>
+                            <div class="max-selection-info" id="face-selection-info">(Chọn tối đa 1 khuôn mặt)</div>
+                        </div>
+                        
+                        <div class="options-section">
+                            <h3 class="options-title"><i class="fas fa-user"></i> Tóc</h3>
+                            <p><i class="fas fa-tag"></i> +25.000₫/lựa chọn</p>
+                            
+                            <div class="hair-options-container" id="hair-options-container">
+                                <div class="hair-option-box">
+                                    <div class="hair-option-title">Tóc nhân vật nam</div>
+                                    <div class="options-grid" id="male-hair-grid">
+                                        <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                        <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                    </div>
+                                </div>
+                                <div class="hair-option-box">
+                                    <div class="hair-option-title">Tóc nhân vật nữ</div>
+                                    <div class="options-grid" id="female-hair-grid">
+                                        <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                        <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="options-section">
+                            <h3 class="options-title" id="hats-title">
+                                <i class="fas fa-hat-cowboy"></i> Mũ
+                            </h3>
+                            <div class="hat-section" id="hat-section">
+                                <p class="hat-note"><i class="fas fa-tag"></i> Giá từ +10.000₫. Chọn mũ – bấm để chọn/nhấn lại để bỏ chọn</p>
+                                <div class="options-grid" id="hat-grid">
+                                    <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                    <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="options-section" id="special-outfit-section">
+                            <h3 class="options-title">
+                                <i class="fas fa-user-md"></i> Trang Phục Đặc Biệt
+                            </h3>
+                            <div class="special-outfit-section">
+                                <p><i class="fas fa-tag"></i> Giá từ +20.000₫. (Chọn trang phục sẽ thay thế áo & quần miễn phí)</p>
+                                <div class="options-grid" id="special-outfit-grid">
+                                    <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                    <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button class="step-btn prev-btn" aria-label="Quay lại bước trước">Quay lại</button>
+                        <button class="step-btn next-btn" aria-label="Chuyển đến bước tiếp theo">Tiếp theo</button>
+                    </div>
+                </div>
+                
+                <!-- === STEP 4 === -->
+                <div class="step-pane" id="step-4">
+                    <div class="options-container">
+                        <div class="options-section">
+                            <h3 class="options-title"><i class="fas fa-mobile-alt"></i> Phụ Kiện</h3>
+                            <p><i class="fas fa-tag"></i> Giá từ +10.000₫ - +20.000₫</p>
+                            <div class="options-grid" id="accessory-grid">
+                                <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                            </div>
+                            <div class="quantity-info">(Nhấp chọn phụ kiện rồi điều chỉnh số lượng)</div>
+                        </div>
+                        
+                        <div class="options-section">
+                            <h3 class="options-title"><i class="fas fa-paw"></i> Thú Cưng</h3>
+                            <p><i class="fas fa-tag"></i> Giá từ +15.000₫ - +20.000₫</p>
+                            <div class="options-grid" id="pet-grid">
+                                <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                                <div class="option-item-skeleton"><div class="skeleton-thumbnail"></div><div class="skeleton-line"></div></div>
+                            </div>
+                            <div class="quantity-info">(Nhấp chọn thú cưng rồi điều chỉnh số lượng)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button class="step-btn prev-btn" aria-label="Quay lại bước trước">Quay lại</button>
+                        <button class="step-btn next-btn" aria-label="Chuyển đến bước tiếp theo">Tiếp theo</button>
+                    </div>
+                </div>
+                
+                <!-- === STEP 5 === -->
+                <div class="step-pane" id="step-5">
+                    
+                    <div class="order-summary">
+                        <h3 class="summary-title" id="current-order-title">TÓM TẮT SẢN PHẨM ĐANG TẠO</h3>
+                        <div class="summary-items" id="order-summary"></div>
+                        
+                        <div class="shipping-options">
+                            <h4 class="shipping-title">Chọn hình thức vận chuyển</h4>
+                            <div class="shipping-option-group">
+                                <input type="radio" id="ship-normal" name="shipping-type" value="25000" data-freeship-eligible="true" checked>
+                                <label for="ship-normal">Ship thường (3-7 ngày): 25.000₫ (Miễn phí cho đơn > 349.000₫)</label>
+                            </div>
+                            <div class="shipping-option-group">
+                                <input type="radio" id="ship-fast" name="shipping-type" value="45000" data-freeship-eligible="false">
+                                <label for="ship-fast">Ship nhanh (1-3 ngày): 45.000₫</label>
+                            </div>
+                        </div>
+                        
+                        <div class="free-ship-progress" id="free-ship-progress">
+                            <div class="progress-text" id="progress-text">Còn 349.000₫ nữa để được Miễn phí ship</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                                <div class="progress-percent" id="progress-percent">0%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="discount-section">
+                            <div class="discount-toggle" id="discount-toggle" role="button" tabindex="0">
+                                <i class="fas fa-tag"></i>
+                                <span>Áp dụng mã giảm giá</span>
+                            </div>
+                            
+                            <div class="discount-form" id="discount-form">
+                                <input type="text" class="discount-input" placeholder="Nhập mã giảm giá" id="discount-code">
+                                <button class="apply-button" id="apply-discount">Áp dụng</button>
+                            </div>
+                        </div>
+                        
+                        <div class="discount-result" id="discount-result">
+                        </div>
+                    </div>
+                    
+                    <div class="checkout-form" id="main-checkout-form">
+                        <h3 class="form-title">Thông tin giao hàng</h3>
+                        
+                        <form class="customer-form" id="customer-form" onsubmit="return false;">
+                            
+                            <div class="form-group">
+                                <label>Địa chỉ nhận hàng <span class="required-star">*</span></label>
+                                <div class="address-book-container">
+                                    <div id="address-book-list">
+                                    </div>
+                                    <button type="button" id="add-new-address-btn">
+                                        <i class="fas fa-plus"></i> Thêm địa chỉ mới
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customer-name">Họ và tên <span class="required-star">*</span></label>
+                                <input type="text" id="customer-name" name="name" required>
+                                <div class="form-error" id="name-error">Vui lòng nhập họ tên</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customer-phone">Số điện thoại <span class="required-star">*</span></label>
+                                <input type="tel" id="customer-phone" name="phone" required>
+                                <div class="form-error" id="phone-error">Vui lòng nhập số điện thoại</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customer-address">Địa chỉ nhận hàng (Chi tiết) <span class="required-star">*</span></label>
+                                <input type="text" id="customer-address" name="address" required>
+                                <div class="form-error" id="address-error">Vui lòng nhập địa chỉ</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="delivery-date">Ngày nhận hàng mong muốn <span class="required-star">*</span></label>
+                                <input
+                                    type="date"
+                                    id="delivery-date"
+                                    name="delivery_date"
+                                    required
+                                >
+                                <div class="form-error" id="delivery-date-error">
+                                    Vui lòng chọn ngày nhận hàng.
+                                </div>
+                            </div> 
+
+                            <div class="form-group">
+                                <label for="customer-email">Email (nếu có)</label>
+                                <input type="email" id="customer-email" name="email">
+                                <div class="form-error" id="email-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customer-note">Ghi chú cho đơn hàng</label>
+                                <textarea id="customer-note" name="note" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="policy-agreement" required>
+                                <label for="policy-agreement">Tôi đồng ý với <a href="#" class="policy-link">chính sách bảo hành & điều khoản</a> của THE LUVIN</label>
+                            </div>
+                            
+                            <!-- === NÚT BẤM THAY ĐỔI === -->
+                            <div class="form-cta-buttons">
+                                <button type="button" class="cta-button" id="add-to-cart-btn" aria-label="Thêm đơn hàng hiện tại vào giỏ">
+                                    <i class="fas fa-cart-plus"></i> Thêm vào giỏ hàng
+                                </button>
+                                <button type="button" class="cta-button" id="order-now-btn" aria-label="Đặt hàng ngay">
+                                    <span id="order-now-text">Đặt Hàng Ngay</span>
+                                    <i class="fas fa-spinner spinner" id="order-now-spinner"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button class="step-btn prev-btn" aria-label="Quay lại bước trước">Quay lại</button>
+                        <button class="step-btn next-btn" disabled>Tiếp theo</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="current-item-bar" id="current-item-bar">
+                <span>Tạm tính:</span>
+                <span id="current-order-subtotal-floating">0₫</span>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="policy-section">
+                <div class="policy-box">
+                    <h3><i class="fas fa-shield-alt"></i> Chính sách bảo hành</h3>
+                    <ul class="policy-list">
+                        <li>Hoàn tiền <span class="highlight">70%</span> nếu sản phẩm lỗi do shop</li>
+                        <li>Nếu lỗi do bưu điện: Shop hỗ trợ <span class="highlight">50% phí ship</span>, khách hàng chịu 50%</li>
+                        <li>Không hỗ trợ đổi trả với sản phẩm custom</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-box">
+                    <h3><i class="fas fa-money-bill-wave"></i> Thanh toán & Giao hàng</h3>
+                    <ul class="policy-list">
+                        <li>Thanh toán trước <span class="highlight">100%</span> giá trị đơn hàng</li>
+                        <li>Không áp dụng COD cho sản phẩm custom</li>
+                        <li>Thời gian sản xuất: <span class="highlight">1-2 ngày</span></li>
+                        <li>Giao hàng thường: 3-7 ngày (phí 25.000₫)</li>
+                        <li>Giao hàng nhanh: 1-3 ngày (phí <span class="highlight">45.000₫</span>)</li>
+                        <li>Giữ đơn trong <span class="highlight">24 giờ</span>, sau đó tự động hủy</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-box">
+                    <h3><i class="fas fa-headset"></i> Liên hệ & Hỗ trợ</h3>
+                    <ul class="policy-list">
+                        <li>Hotline: <span class="highlight">0964.393.115</span></li>
+                        <li>Email: theluvin.gifts@gmail.com</li>
+                        <li>Địa chỉ: Hà Nội</li>
+                        <li>Giờ làm việc: <span class="highlight">Full time</span> (24/7 hỗ trợ đặt hàng)</li>
+                        <li>Liên hệ nhận ảnh demo sau khi đặt hàng</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2025 THE LUVIN. Đã đăng ký bản quyền.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Form ẩn để gửi data -->
+    <form id="email-form" method="POST" style="display: none;">
+        <input type="hidden" name="_subject" value="New Order - The Luvin">
+        <input type="hidden" name="STT_Đơn" id="email-order-index">
+        <input type="hidden" name="Thời_gian_gửi" id="email-time">
+        <input type="hidden" name="Thời_gian_nhận_hàng" id="email-delivery-date">
+        <input type="hidden" name="Kích_Thước_Khung" id="email-frame-size">
+        <input type="hidden" name="Version" id="email-version">
+        <input type="hidden" name="Background" id="email-background">
+        <!-- *** SỬA ĐỔI: Tên trường này sẽ chứa TẤT CẢ quần áo *** -->
+        <input type="hidden" name="Màu_quần_áo" id="email-clothing">
+        <!-- *** SỬA ĐỔI: Trường này sẽ được gán giá trị "Đã gộp" để tránh nhầm lẫn *** -->
+        <input type="hidden" name="Trang_Phục_Đặc_Biệt" id="email-special-outfits">
+        <input type="hidden" name="Mặt" id="email-faces">
+        <input type="hidden" name="Tóc" id="email-hairs">
+        <input type="hidden" name="Mũ" id="email-hats">
+        <input type="hidden" name="Phụ_kiện" id="email-accessories">
+        <input type="hidden" name="Thú_Cưng" id="email-pets">
+        <input type="hidden" name="Tạm_Tính" id="email-subtotal">
+        <input type="hidden" name="Phí_ship" id="email-shipping">
+        <input type="hidden" namea="Giảm_giá" id="email-discount-amount">
+        <input type="hidden" name="Tổng_Tiền" id="email-total">
+        <input type="hidden" name="Tên_khách" id="email-name">
+        <input type="hidden" name="Số_điện_thoại" id="email-phone">
+        <input type="hidden" name="Địa_chỉ" id="email-address">
+        <input type="hidden" name="Email" id="email-email">
+        <input type="hidden" name="Ghi_Chú" id="email-note">
+        <input type="hidden" name="Mã_giảm_giá" id="email-discount-code">
+        <!-- *** THÊM MỚI: Thêm trường ghi chú background *** -->
+        <input type="hidden" name="Ghi_chú_background" id="email-background-note">
+    </form>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/preview.js"></script>
+    <script src="js/steps.js"></script>
+    <script src="js/address.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script src="js/security.js"></script>
+</body>
+</html>
